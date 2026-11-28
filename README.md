@@ -6,6 +6,18 @@
 
 **National Tech Hackathon 2026 | Tarija, Bolivia**
 
+## Cuenta de prueba
+
+Para explorar las funcionalidades de Better Tours, puedes utilizar la siguiente cuenta de demostración:
+
+| Credencial | Datos de acceso |
+|---|---|
+| Correo electrónico | fernando.tolaba@ucb.edu.bo |
+| Contraseña | Historia956 |
+
+**[Ingresar a Better Tours](https://bettertours-alfa.web.app/)**
+
+
 ---
 
 ## ¿Qué es Better Tours?
