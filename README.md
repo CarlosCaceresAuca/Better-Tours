@@ -12,7 +12,7 @@ Para explorar las funcionalidades de Better Tours, puedes utilizar la siguiente 
 
 | Credencial | Datos de acceso |
 |---|---|
-| Correo electrónico | fernando.tolaba@ucb.edu.bo |
+| Correo electrónico | fernando2.tolaba@ucb.edu.bo |
 | Contraseña | Historia956 |
 
 **[Ingresar a Better Tours](https://bettertours-alfa.web.app/)**
