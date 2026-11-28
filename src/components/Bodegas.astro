@@ -1,0 +1,21 @@
+---
+import catalog from '../../public/data/catalog.json';
+const bodegas=catalog.stops.filter(s=>['kohlberg','aranjuez','kuhlmann','canon','tierra','finca-origen'].includes(s.id));
+---
+<section class="section bodegas" id="bodegas">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="sello">las casas del valle</p>
+      <h2 class="section-title">Bodegas con <em>historia propia</em></h2>
+      <p class="section-sub">Lugares que aparecen en las ofertas consultadas. Confirma acceso y horarios con el proveedor; las fotografías son ilustrativas.</p>
+      <p class="data-note">Contacto público de enoturismo, sin convenio con BetterTours: <a href="https://www.vinosaranjuez.com/enoturismo/" target="_blank" rel="noopener noreferrer">Aranjuez · 72983033 · consultar fuente oficial ↗</a>. Consultado el 17/11/2026.</p>
+    </div>
+    <div class="grid-3">
+      {bodegas.map((bodega,i)=><article class="bodega-card" data-reveal style={`--d: ${i*.08}s`}>
+        <div class="bodega-media"><img src={`/images/bodega-${i%3+1}.jpg`} alt="Imagen ilustrativa del ambiente vitivinícola; no identifica este establecimiento" loading="lazy"/><span class="badge">{bodega.kind==='finca'?'Viñedos':'Bodega'}</span></div>
+        <div class="bodega-body"><h3>{bodega.name}</h3><p>{bodega.area}</p><a class="text-button" href={catalog.sources.find(s=>s.id===bodega.sourceId)?.url} target="_blank" rel="noopener noreferrer">Ver fuente del recorrido ↗</a></div>
+      </article>)}
+    </div>
+  </div>
+</section>
+

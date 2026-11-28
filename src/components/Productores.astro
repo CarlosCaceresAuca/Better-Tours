@@ -1,0 +1,20 @@
+---
+import catalog from '../../public/data/catalog.json';
+const productores=catalog.stops.filter(s=>['vieja','winestop','tarijenito'].includes(s.id));
+---
+<section class="section productores" id="productores">
+  <div class="container">
+    <div class="section-head centro" data-reveal>
+      <p class="sello">el corazón artesanal de la ruta</p>
+      <h2 class="section-title">Conoce la tradición <em>del valle</em></h2>
+      <p class="section-sub">Establecimientos reales citados en la ruta de bodegas artesanales. Su inclusión no implica un convenio ni disponibilidad confirmada. Fotografías ilustrativas.</p>
+    </div>
+    <div class="grid-3">
+      {productores.map((prod,i)=><article class="prod-card" data-reveal style={`--d: ${i*.14}s`}>
+        <div class="prod-media"><img src={`/images/productor-${i+1}.jpg`} alt="Fotografía ilustrativa del trabajo con la uva; no retrata al anfitrión" loading="lazy"/></div>
+        <div class="prod-body"><p class="prod-tag">Enoturismo artesanal · fuente pública</p><h3>{prod.name}</h3><p>{prod.area}</p><a class="text-button" href={catalog.sources.find(s=>s.id===prod.sourceId)?.url} target="_blank" rel="noopener noreferrer">Consultar información publicada ↗</a></div>
+      </article>)}
+    </div>
+  </div>
+</section>
+

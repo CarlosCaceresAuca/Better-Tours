@@ -1,0 +1,36 @@
+{
+  "name": "bettertours",
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "node scripts/rutasync.mjs start",
+    "start": "node scripts/rutasync.mjs start",
+    "demo": "node scripts/rutasync.mjs demo",
+    "setup": "node scripts/rutasync.mjs setup",
+    "test": "node scripts/rutasync.mjs test",
+    "build": "node scripts/rutasync.mjs check",
+    "legacy:dev": "astro dev",
+    "legacy:build": "astro build && node scripts/build-offline.mjs",
+    "legacy:start": "node --env-file-if-exists=.env server/index.mjs",
+    "legacy:test": "node --test tests/*.test.mjs",
+    "evaluate": "node scripts/evaluate.mjs",
+    "firebase:build": "node scripts/build-firebase.mjs",
+    "firebase:deploy": "npm run firebase:build && firebase deploy --only hosting,firestore --project bettertours-alfa",
+    "firebase:test": "node --test tests/firebase-rules.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/caveat": "^5.3.0",
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/outfit": "^5.3.0",
+    "astro": "^4.15.0",
+    "firebase": "^12.9.0",
+    "jspdf": "^4.2.1",
+    "leaflet": "^1.9.4"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.0"
+  }
+}

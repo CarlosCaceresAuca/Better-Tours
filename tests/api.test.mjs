@@ -1,0 +1,34 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {mkdtemp,readFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {randomUUID} from 'node:crypto';
+import {today} from '../public/lib/domain.js';
+
+test('API: persistence, retry deduplication, validation, privacy and authorization',async t=>{
+  const dir=await mkdtemp(join(tmpdir(),'bettertours-test-'));const port=String(4400+Math.floor(Math.random()*1000));const token=randomUUID();
+  const start=async()=>{const child=spawn(process.execPath,['server/index.mjs'],{env:{...process.env,HOST:'127.0.0.1',PORT:port,DB_PATH:join(dir,'test.sqlite'),ADMIN_TOKEN:token,OPENAI_API_KEY:'',OPENAI_MODEL:'',GEMINI_API_KEY:'',GEMINI_MODEL:'',AI_PROVIDER:'gemini'},stdio:['ignore','pipe','pipe']});let errors='';child.stderr.on('data',d=>errors+=d);await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>reject(new Error(errors||'Server timeout')),12000);child.stdout.on('data',d=>{if(String(d).includes('BetterTours')){clearTimeout(timeout);resolve();}});child.on('exit',code=>{clearTimeout(timeout);reject(new Error(errors||`Exit ${code}`));});});return child;};
+  let child=await start();t.after(()=>child.kill());const base=`http://127.0.0.1:${port}`;
+  const post=(path,data,headers={})=>fetch(base+path,{method:'POST',headers:{'Content-Type':'application/json',...headers},body:JSON.stringify(data)});
+  assert.equal((await fetch(base+'/api/admin/metrics')).status,401);
+  assert.equal((await fetch(base+'/.env')).status,404);
+  assert.equal((await post('/api/requests',null)).status,400);
+  assert.equal((await post('/api/events',null)).status,400);
+  const request={id:randomUUID(),routeId:'clasica',date:today(),people:2,language:'es'};
+  assert.equal((await post('/api/requests',request)).status,201);
+  assert.equal((await post('/api/requests',request)).status,200);
+  assert.equal((await post('/api/requests',{...request,people:4})).status,409);
+  assert.equal((await post('/api/requests',{...request,id:randomUUID(),people:30})).status,400);
+  assert.equal((await post('/api/requests',{...request,id:randomUUID()},{Origin:'https://unrelated.example'})).status,403);
+  const event={id:randomUUID(),sessionId:randomUUID(),routeId:'clasica',type:'route_view',at:Date.now()};
+  for(let i=0;i<2;i++)assert.equal((await post('/api/events',{events:[event]})).status,200);
+  assert.equal((await post('/api/events',{events:[{...event,id:randomUUID(),type:'gps'}]})).status,400);
+  const metrics=await(await fetch(base+'/api/admin/metrics',{headers:{Authorization:'Bearer '+token}})).json();
+  assert.equal(metrics.events,1);assert.equal(metrics.requests.length,1);assert.equal(metrics.routes[0].views,1);
+  assert.equal(metrics.routes[0].requests,1);assert.equal(metrics.routes[0].contactRate,0);
+  const ai=await(await post('/api/recommend',{hours:8,interest:'cultivo',language:'es'})).json();assert.equal(ai.mode,'rules');assert.equal(ai.routeIds[0],'aranjuez-vip');
+  await new Promise(resolve=>{child.once('exit',resolve);child.kill();});child=await start();
+  const restored=await(await fetch(base+'/api/admin/metrics',{headers:{Authorization:'Bearer '+token}})).json();assert.equal(restored.requests.length,1);assert.equal(restored.events,1);
+});

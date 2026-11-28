@@ -1,0 +1,40 @@
+---
+import catalog from '../../public/data/catalog.json';
+---
+<section class="section journey" id="rutas">
+  <div class="container">
+    <div class="journey-heading">
+      <div><p class="sello">a tu ritmo, con o sin señal</p><h2 class="section-title">Tu próxima historia<br/>empieza <em>en el valle.</em></h2></div>
+      <div class="connection-box"><span id="connection-state" role="status">Preparando la guía</span><button type="button" class="text-button" id="save-offline">Guardar guía sin conexión ↓</button><small id="offline-state" aria-live="polite">Guarda la guía antes de salir. El mapa de calles requiere internet.</small></div>
+    </div>
+    <div class="planner-panel" id="planificar">
+      <div class="planner-top"><strong>01 / Diseña tu escapada</strong><label class="language-label">Idioma / Language <select id="language"><option value="es">Español</option><option value="en">English</option></select></label></div>
+      <form id="planner-form" class="planner-form">
+        <label><span data-es="¿Cuánto tiempo tienes?" data-en="How much time do you have?">¿Cuánto tiempo tienes?</span><select name="hours"><option value="4">4 h · Medio día / Half day</option><option value="6">6 h · Con calma / Take it slow</option><option value="8" selected>8 h · Día completo / Full day</option></select></label>
+        <label><span data-es="¿Qué te gustaría descubrir?" data-en="What would you like to discover?">¿Qué te gustaría descubrir?</span><select name="interest"><option value="cultivo">La vid y sus productores / Growers</option><option value="vino">Vino y bodegas / Wine</option><option value="cultura">Historia y cultura / Culture</option><option value="gastronomia">Gastronomía / Food</option><option value="familia">Saberes familiares / Family traditions</option></select></label>
+        <button class="btn btn-tinto" type="submit" data-es="Encontrar mi ruta →" data-en="Find my route →">Encontrar mi ruta →</button>
+      </form>
+      <div class="planner-bottom"><label><input type="checkbox" id="use-ai"/> <span data-es="Comparar con una recomendación de IA" data-en="Compare with an AI recommendation">Comparar con una recomendación de IA</span></label><span id="ai-state">Comprobando disponibilidad de IA…</span></div>
+      <p class="data-note">Al activar IA se envían tu tiempo, interés e idioma a Google Gemini. La capa gratuita puede usar ese contenido para mejorar sus productos; no enviamos datos de contacto.</p>
+      <p id="planner-result" class="planner-result" aria-live="polite">Duraciones según las fuentes. Las rutas sin duración publicada se excluyen de la recomendación por tiempo. Confirma disponibilidad.</p>
+      <div id="comparison" hidden></div>
+    </div>
+    <div class="route-choices" aria-label="Rutas propuestas">
+      {catalog.routes.map((r,i)=><button type="button" class="route-choice" data-route={r.id} aria-pressed={i===0?'true':'false'}>
+        <img src={r.image} alt="" loading="lazy"/><span class="route-choice-shade"></span><span class="route-choice-content"><small>0{i+1} / {r.stopMode==='alternatives'?r.stopCount+' de '+r.stops.length+' alternativas':r.stops.length+' lugares'} · {r.hours?'~'+r.hours+' h':'duración por consultar'}</small><strong data-es={r.name} data-en={r.nameEn}>{r.name}</strong><span data-es={r.description} data-en={r.descriptionEn}>{r.description}</span><b data-es="Ver recorrido ↗" data-en="Explore route ↗">Ver recorrido ↗</b></span>
+      </button>)}
+    </div>
+    <div class="route-workspace" id="mapa-ubicaciones">
+      <div class="route-details"><p class="sello">02 / conoce el recorrido</p><h3 id="selected-name">{catalog.routes[0].name}</h3><p id="selected-description"></p><p class="data-note" id="route-warning"></p><div id="route-source" class="data-note"></div><ol id="stop-list" class="stop-list"></ol><h4 data-es="Experiencias para consultar" data-en="Experiences to ask about">Experiencias para consultar</h4><div id="activities" class="activity-list"></div><button id="save-route" class="btn btn-linea" type="button" data-es="Guardar esta ruta ♡" data-en="Save this route ♡">Guardar esta ruta ♡</button><p id="saved-status" role="status"></p></div>
+      <div class="map-column"><div id="mapa-real" aria-label="Ubicaciones orientativas en Tarija"></div><div id="map-fallback" hidden><span>↝</span><h3 data-es="El recorrido sigue contigo" data-en="Your route stays with you">El recorrido sigue contigo</h3><p data-es="Sin conexión puedes leer las paradas y actividades guardadas. El plano de calles y la navegación necesitan internet." data-en="Saved stops and activities work offline. Street maps and navigation need an internet connection.">Sin conexión puedes leer las paradas y actividades guardadas. El plano de calles y la navegación necesitan internet.</p></div><p class="map-caption">Ubicaciones exactas pendientes. Las búsquedas por nombre no equivalen a puntos de encuentro confirmados. Fotografías ilustrativas.</p><div class="saved-strip"><strong data-es="Tu bolsillo de viaje" data-en="Your travel pocket">Tu bolsillo de viaje</strong><div id="saved-routes">Todavía no guardaste rutas.</div></div></div>
+    </div>
+    <div class="booking-panel" id="solicitar">
+      <div><p class="sello">03 / conversemos tu visita</p><h3 data-es="Del mapa al encuentro." data-en="From the map to meeting your host.">Del mapa al encuentro.</h3><p data-es="Prepara una solicitud. El anfitrión debe confirmar disponibilidad, precio y punto de encuentro." data-en="Prepare an enquiry. Your host must confirm availability, price and meeting point.">Prepara una solicitud. El anfitrión debe confirmar disponibilidad, precio y punto de encuentro.</p><p class="data-note">Contacto de ejemplo: +591 70000000. No habilitado para envíos. Operador por definir.</p></div>
+      <div><form id="request-form" class="request-form"><label><span data-es="Ruta" data-en="Route">Ruta</span><select name="routeId">{catalog.routes.map(r=><option value={r.id}>{r.name}</option>)}</select></label><label><span data-es="Fecha deseada" data-en="Preferred date">Fecha deseada</span><input type="date" name="date" required/></label><label><span data-es="Personas" data-en="People">Personas</span><input name="people" type="number" value="2" min="1" max="20" required/></label><button type="submit" class="btn btn-tinto" data-es="Preparar solicitud →" data-en="Prepare enquiry →">Preparar solicitud →</button></form><p id="request-status" role="status"></p><textarea id="request-message" rows="5" readonly aria-label="Mensaje para el operador" hidden></textarea><div class="request-actions" id="request-actions" hidden><button type="button" id="send-request" class="btn btn-tinto">Enviar solicitud al panel</button><button type="button" id="copy-request" class="btn btn-linea">Copiar mensaje</button><a id="whatsapp-link" class="btn btn-linea" target="_blank" rel="noopener noreferrer" hidden>Continuar en WhatsApp ↗</a><button type="button" id="discard-request" class="text-button">Descartar borrador</button></div><p class="data-note" data-es="Sin pago ni reserva automática. Si autorizas el envío sin señal, se reintentará al recuperar conexión mientras la página esté abierta." data-en="No payment or automatic booking. An enquiry sent offline will retry when this page is open and connected.">Sin pago ni reserva automática. Si autorizas el envío sin señal, se reintentará al recuperar conexión mientras la página esté abierta.</p></div>
+    </div>
+    <div class="privacy-strip"><div><strong>Ayuda a mejorar las rutas</strong><p>Con tu permiso registramos rutas y actividades consultadas mediante un identificador aleatorio de sesión. Sin nombre, teléfono ni GPS; conservación en servidor: 30 días. Las solicitudes se guardan aparte para atenderlas.</p></div><label><input id="analytics-consent" type="checkbox"/> Compartir métricas de uso</label><button id="clear-local" type="button" class="text-button">Borrar datos de este dispositivo</button></div>
+  </div>
+</section>
+<script>
+  import '../scripts/journey.js';
+</script>

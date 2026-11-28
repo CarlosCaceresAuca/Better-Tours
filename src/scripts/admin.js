@@ -1,0 +1,18 @@
+const $=s=>document.querySelector(s);let token='',snapshot=null;
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
+async function refresh(){
+  $('#admin-status').textContent='Consultando el servidor…';
+  try{const response=await fetch('/api/admin/metrics',{headers:{Authorization:'Bearer '+token},cache:'no-store'});const data=await response.json();if(!response.ok)throw new Error(data.error);snapshot=data;$('#admin-login').hidden=true;$('#dashboard').hidden=false;
+    $('#admin-status').textContent=`Actualizado: ${new Date(data.generatedAt).toLocaleString('es-BO')} · ${data.events} eventos consentidos. Retención: ${data.retentionDays} días.`;
+    const cards=$('#metric-cards');cards.replaceChildren();const max=Math.max(1,...data.routes.map(r=>r.views));
+    for(const r of data.routes){const card=el('article',undefined,'metric-card');card.append(el('h3',r.name),el('div',String(r.views),'metric-number'),el('small','sesiones que consultaron la ruta'));const bar=el('div',undefined,'metric-bar');const fill=el('span');fill.style.width=(r.views/max*100)+'%';bar.append(fill);card.append(bar);
+      const dl=el('dl');for(const[key,value]of [['Sesiones que guardaron',r.saves],['Interés en contacto',r.contacts],['Tasa de interés en contacto',r.contactRate===null?'Sin base':r.contactRate+'%'],['Solicitudes recibidas',r.requests]])dl.append(el('dt',key),el('dd',String(value)));card.append(dl);
+      card.append(el('p','Actividades consultadas (sesiones)'));const ul=el('ul');for(const a of [...r.activities].sort((a,b)=>b.views-a.views))ul.append(el('li',`${a.name}: ${a.views}`));card.append(ul);
+      const best=[...r.activities].sort((a,b)=>b.views-a.views)[0];card.append(el('p',r.views<10?'Muestra pequeña: recoge más observaciones antes de sacar conclusiones.':best?.views?`Hipótesis para validar: destacar “${best.name}” y medir si aumenta el interés en contacto.`:'Todavía no se abrieron actividades. Revisa su visibilidad antes de cambiar la oferta.'));cards.append(card);
+    }
+    const rows=$('#request-rows');rows.replaceChildren();for(const r of data.requests){const row=el('tr');for(const value of [r.id,data.routes.find(x=>x.id===r.routeId)?.name||r.routeId,r.date,r.people,r.language,'Recibida · sin confirmar'])row.append(el('td',String(value)));rows.append(row);}if(!data.requests.length){const row=el('tr');const cell=el('td','Aún no hay solicitudes. Completa el flujo de una visita para ver la primera.');cell.colSpan=6;row.append(cell);rows.append(row);}
+  }catch(e){$('#admin-status').textContent=e.message==='Failed to fetch'?'Sin conexión al servidor. No se muestran cifras nuevas.':e.message;}
+}
+$('#admin-login').onsubmit=e=>{e.preventDefault();token=$('#admin-token').value;$('#admin-token').value='';refresh();};$('#refresh').onclick=refresh;
+$('#logout').onclick=()=>{token='';snapshot=null;$('#dashboard').hidden=true;$('#admin-login').hidden=false;$('#metric-cards').replaceChildren();$('#request-rows').replaceChildren();$('#admin-status').textContent='Sesión cerrada.';};
+$('#export').onclick=()=>{if(!snapshot)return;const cells=value=>'"'+String(value??'').replaceAll('"','""')+'"';const rows=[['Ruta','Sesiones con consulta','Guardados','Interes contacto','Tasa contacto %','Solicitudes'],...snapshot.routes.map(r=>[r.name,r.views,r.saves,r.contacts,r.contactRate,r.requests])];const blob=new Blob(['\ufeff'+rows.map(r=>r.map(cells).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=el('a');a.href=url;a.download='bettertours-indicadores.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};

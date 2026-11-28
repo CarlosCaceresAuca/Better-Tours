@@ -1,0 +1,43 @@
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="#inicio" class="logo">Better<span>Tours</span></a>
+
+    <button class="mobile-menu-btn" aria-label="Abrir menú" aria-expanded="false">
+      <span aria-hidden="true">☰</span>
+    </button>
+
+    <ul class="nav-links">
+      <li><a href="#rutas">Rutas</a></li>
+      <li><a href="#bodegas">Bodegas</a></li>
+      <li><a href="#productores">Productores</a></li>
+      <li><a href="#cultura">Cultura del Vino</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+      <li><a href="#solicitar" class="btn btn-oro nav-cta">Planear visita</a></li>
+    </ul>
+  </div>
+</nav>
+
+<script>
+  const nav = document.querySelector('.navbar');
+  const btn = document.querySelector('.mobile-menu-btn');
+  const links = document.querySelector('.nav-links');
+  let abierto = false;
+
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 50);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  btn.addEventListener('click', () => {
+    abierto = !abierto;
+    links.classList.toggle('abierto', abierto);
+    btn.setAttribute('aria-expanded', String(abierto));
+  });
+
+  links.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      abierto = false;
+      links.classList.remove('abierto');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>

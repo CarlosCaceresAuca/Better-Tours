@@ -1,0 +1,198 @@
+{
+  "generatedAt": "2026-11-18T02:35:28.478Z",
+  "catalogVersion": "2026-11-17.2",
+  "model": "gemini-3.5-flash-lite",
+  "note": "Six synthetic preference cases, not a user study. Expected answers set before model calls using catalog tags and durations. Text still needs human review. Matching rules does not prove AI improvement.",
+  "rulesCorrect": 6,
+  "total": 6,
+  "aiExecuted": 6,
+  "aiCorrect": 6,
+  "results": [
+    {
+      "preferences": {
+        "hours": 4,
+        "interest": "vino",
+        "language": "es"
+      },
+      "expected": "aranjuez-vip",
+      "rules": {
+        "top": "aranjuez-vip",
+        "correct": true,
+        "latencyMs": 0.12109999999999843
+      },
+      "ai": {
+        "status": "executed",
+        "routeIds": [
+          "aranjuez-vip"
+        ],
+        "reason": "Aranjuez · experiencia VIP se ajusta perfectamente a su preferencia por el vino con una duración de 4 horas. Incluye visita al viñedo y degustación con acompañamientos. Requiere confirmación del host sobre precio, cupos y traslado; tenga en cuenta que las ofertas publicadas no son reservas confirmadas y no hay cosecha participativa.",
+        "mode": "ai",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "latencyMs": 2332,
+        "usage": {
+          "inputTokens": 223,
+          "outputTokens": 100
+        },
+        "correct": true,
+        "withinTime": true
+      }
+    },
+    {
+      "preferences": {
+        "hours": 8,
+        "interest": "familia",
+        "language": "es"
+      },
+      "expected": "productores",
+      "rules": {
+        "top": "productores",
+        "correct": true,
+        "latencyMs": 0.19219999999950232
+      },
+      "ai": {
+        "status": "executed",
+        "routeIds": [
+          "productores"
+        ],
+        "reason": "La ruta 'productores' es la única en el catálogo con la etiqueta 'familia', referida a tradiciones familiares. Incluye Casa Vieja, Masía, Wine Stop y Tarijeñito, con una duración de 4.5 horas. Requiere reserva con 48 horas de anticipación y confirmación del host sobre las cuatro visitas y el idioma. Las ofertas publicadas no son reservas confirmadas.",
+        "mode": "ai",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "latencyMs": 2128,
+        "usage": {
+          "inputTokens": 485,
+          "outputTokens": 111
+        },
+        "correct": true,
+        "withinTime": true
+      }
+    },
+    {
+      "preferences": {
+        "hours": 6,
+        "interest": "cultura",
+        "language": "es"
+      },
+      "expected": "cultural",
+      "rules": {
+        "top": "cultural",
+        "correct": true,
+        "latencyMs": 0.11599999999998545
+      },
+      "ai": {
+        "status": "executed",
+        "routeIds": [
+          "cultural"
+        ],
+        "reason": "La ruta cultural coincide directamente con el interés en cultura y se ajusta al tiempo disponible de 6 horas con sus 5 horas de duración. Se debe confirmar el itinerario ya que las ofertas publicadas no son reservas confirmadas.",
+        "mode": "ai",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "latencyMs": 1946,
+        "usage": {
+          "inputTokens": 485,
+          "outputTokens": 71
+        },
+        "correct": true,
+        "withinTime": true
+      }
+    },
+    {
+      "preferences": {
+        "hours": 6,
+        "interest": "gastronomia",
+        "language": "en"
+      },
+      "expected": "aranjuez-vip",
+      "rules": {
+        "top": "aranjuez-vip",
+        "correct": true,
+        "latencyMs": 0.0485000000007858
+      },
+      "ai": {
+        "status": "executed",
+        "routeIds": [
+          "aranjuez-vip",
+          "cultural",
+          "clasica",
+          "productores"
+        ],
+        "reason": "Aranjuez - experiencia VIP matches gastronomia and fits within 6 hours (4h). Cultural offers 5h duration matching preferences well. Clasica offers 5h with wine focus. Productores is listed last as its tags are familia rather than gastronomia. All offers require host confirmation and published offers are not confirmed reservations.",
+        "mode": "ai",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "latencyMs": 2645,
+        "usage": {
+          "inputTokens": 486,
+          "outputTokens": 112
+        },
+        "correct": true,
+        "withinTime": true
+      }
+    },
+    {
+      "preferences": {
+        "hours": 8,
+        "interest": "cultivo",
+        "language": "en"
+      },
+      "expected": "aranjuez-vip",
+      "rules": {
+        "top": "aranjuez-vip",
+        "correct": true,
+        "latencyMs": 0.05830000000059954
+      },
+      "ai": {
+        "status": "executed",
+        "routeIds": [
+          "aranjuez-vip",
+          "cultural",
+          "productores",
+          "clasica"
+        ],
+        "reason": "Aranjuez · experiencia VIP matches the 'cultivo' interest with vineyard visits, lasting 4 hours and requiring host confirmation. Aranjuez · Origen y Terruño also focuses on vineyard landscapes. Bodegas artesanales fits family traditions ('familia') and 4.5 hours, and Vino y Singani features three wineries in 5 hours. Published offers are not confirmed reservations. No guaranteed harvesting.",
+        "mode": "ai",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "latencyMs": 2329,
+        "usage": {
+          "inputTokens": 485,
+          "outputTokens": 129
+        },
+        "correct": true,
+        "withinTime": true
+      }
+    },
+    {
+      "preferences": {
+        "hours": 4,
+        "interest": "cultivo",
+        "language": "es"
+      },
+      "expected": "aranjuez-vip",
+      "rules": {
+        "top": "aranjuez-vip",
+        "correct": true,
+        "latencyMs": 0.11140000000159489
+      },
+      "ai": {
+        "status": "executed",
+        "routeIds": [
+          "aranjuez-vip"
+        ],
+        "reason": "Aranjuez · experiencia VIP encaja perfectamente con las preferencias de 4 horas y interés en cultivo. La ruta incluye visita al viñedo en Finca El Origen y degustación. Se requiere confirmar precio, cupos y traslado con el host. Las ofertas publicadas no son reservas confirmadas y no se ofrece cosecha participativa.",
+        "mode": "ai",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "latencyMs": 2189,
+        "usage": {
+          "inputTokens": 224,
+          "outputTokens": 97
+        },
+        "correct": true,
+        "withinTime": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+---
+const terminos = [
+  'Vino de altura',
+  'Uva criolla',
+  'Singani',
+  'Valle de Tarija',
+  'Cosecha manual',
+  'Terroir andino',
+  'Bodegas familiares',
+];
+---
+
+<div class="marquee grano" aria-hidden="true">
+  <div class="marquee-pista">
+    {[0, 1].map(() => terminos.map((t) => <span class="marquee-item">{t}</span>))}
+  </div>
+</div>

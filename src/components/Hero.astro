@@ -1,0 +1,43 @@
+---
+import catalog from '../../public/data/catalog.json';
+---
+<section class="hero" id="inicio">
+  <div class="hero-fondo">
+    <img src="/images/hero-vinedo.jpg" alt="Viñedos de altura bajo los Andes, valle de Tarija" fetchpriority="high" />
+  </div>
+
+  <div class="container hero-cont">
+    <p class="hero-kicker">Rutas del vino — sur de Bolivia</p>
+    <h1>El vino de altura se vive en los <em>valles de Tarija</em></h1>
+    <p class="hero-sub">
+      Explora experiencias publicadas, descubre la tradición artesanal y lleva
+      tu guía del valle contigo, incluso cuando pierdas la conexión.
+    </p>
+    <div class="hero-acciones">
+      <a href="#rutas" class="btn btn-oro">Planificar mi ruta <span class="btn-flecha">→</span></a>
+      <a href="#productores" class="btn btn-cristal">Conocer productores</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>{catalog.routes.length} rutas</strong><span>con fuentes consultables</span></div>
+      <div class="hero-stat"><strong>A tu ritmo</strong><span>elige por tiempo e interés</span></div>
+      <div class="hero-stat"><strong>Sin señal</strong><span>guarda tu guía antes de salir</span></div>
+    </div>
+  </div>
+
+  <a href="#rutas" class="hero-scroll" aria-label="Bajar a las rutas">↓</a>
+</section>
+
+<script>
+  const img = document.querySelector('.hero-fondo img');
+  const reduzco = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (img && !reduzco) {
+    window.addEventListener('scroll', () => {
+      const y = Math.min(window.scrollY, window.innerHeight);
+      img.style.setProperty('--py', `${y * 0.22}px`);
+    }, { passive: true });
+  }
+</script>

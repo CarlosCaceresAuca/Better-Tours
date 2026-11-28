@@ -1,0 +1,8 @@
+{
+  "projectId": "bettertours-alfa",
+  "providers": ["password", "google.com"],
+  "requireEmailVerification": false,
+  "status": "providers-verified-client-integration-pending",
+  "verifiedProvidersEnabled": true,
+  "note": "No conceder permisos por dominio de correo ni vincular cuentas Django solo por coincidencia de email no verificado."
+}

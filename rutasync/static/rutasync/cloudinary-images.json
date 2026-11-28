@@ -1,0 +1,51 @@
+{
+  "bodega-1.jpg": {
+    "url": "https://res.cloudinary.com/loemlmfc/image/upload/f_auto,q_auto,c_limit,w_1400/v1795886662/o6d9ly0lvhclzts6xwfm.jpg",
+    "originalUrl": "https://res.cloudinary.com/loemlmfc/image/upload/v1795886662/o6d9ly0lvhclzts6xwfm.jpg",
+    "publicId": "o6d9ly0lvhclzts6xwfm",
+    "sha256": "1fa0ff5c66aa0797fe4402666825750f4e5b1956dcefb2e387e927ae0afd449f",
+    "bytes": 770979
+  },
+  "bodega-2.jpg": {
+    "url": "https://res.cloudinary.com/loemlmfc/image/upload/f_auto,q_auto,c_limit,w_1400/v1795886663/k8d4pzvyrfcvjdetqxlw.jpg",
+    "originalUrl": "https://res.cloudinary.com/loemlmfc/image/upload/v1795886663/k8d4pzvyrfcvjdetqxlw.jpg",
+    "publicId": "k8d4pzvyrfcvjdetqxlw",
+    "sha256": "388fbb71b7ea085c7d5d99306b5d5dc2d224872539febb01ae790ec541b37225",
+    "bytes": 456081
+  },
+  "bodega-3.jpg": {
+    "url": "https://res.cloudinary.com/loemlmfc/image/upload/f_auto,q_auto,c_limit,w_1400/v1795886664/fokma0twgfaxvob3prce.jpg",
+    "originalUrl": "https://res.cloudinary.com/loemlmfc/image/upload/v1795886664/fokma0twgfaxvob3prce.jpg",
+    "publicId": "fokma0twgfaxvob3prce",
+    "sha256": "d3a7704c4ad741f96dad73907bdce19436e65ec00aa1b9883a42f36a3647c562",
+    "bytes": 1018848
+  },
+  "cata.jpg": {
+    "url": "https://res.cloudinary.com/loemlmfc/image/upload/f_auto,q_auto,c_limit,w_1400/v1795886664/v7nqqsfn9blzxd9xzubn.jpg",
+    "originalUrl": "https://res.cloudinary.com/loemlmfc/image/upload/v1795886664/v7nqqsfn9blzxd9xzubn.jpg",
+    "publicId": "v7nqqsfn9blzxd9xzubn",
+    "sha256": "aa7c17741d1cd5cd08d917f7acf182f61950f361d2dbf53e24cedaada94620a5",
+    "bytes": 393811
+  },
+  "productor-1.jpg": {
+    "url": "https://res.cloudinary.com/loemlmfc/image/upload/f_auto,q_auto,c_limit,w_1400/v1795886665/cetjev0alllh0ynubxji.jpg",
+    "originalUrl": "https://res.cloudinary.com/loemlmfc/image/upload/v1795886665/cetjev0alllh0ynubxji.jpg",
+    "publicId": "cetjev0alllh0ynubxji",
+    "sha256": "6b4b67c63ced060539cc841ba9ee87e0cdff1f0ea835a2280063099a12361764",
+    "bytes": 1349651
+  },
+  "valle.jpg": {
+    "url": "https://res.cloudinary.com/loemlmfc/image/upload/f_auto,q_auto,c_limit,w_1400/v1795886665/wxg80mxs25lietjysfqh.jpg",
+    "originalUrl": "https://res.cloudinary.com/loemlmfc/image/upload/v1795886665/wxg80mxs25lietjysfqh.jpg",
+    "publicId": "wxg80mxs25lietjysfqh",
+    "sha256": "0621684a8e453874a6f01b53985af162ef15b961a0b2a382c5e7664a9a240a7c",
+    "bytes": 537771
+  },
+  "vid-vertical.jpg": {
+    "url": "https://res.cloudinary.com/loemlmfc/image/upload/f_auto,q_auto,c_limit,w_1400/v1795886666/bzrc4htwgasq4ztfbl5f.jpg",
+    "originalUrl": "https://res.cloudinary.com/loemlmfc/image/upload/v1795886666/bzrc4htwgasq4ztfbl5f.jpg",
+    "publicId": "bzrc4htwgasq4ztfbl5f",
+    "sha256": "eb2e1de79b4d80b7c73fdf8abf4d0d0621b49fa050dd3e5d2d28d1fd70591c9c",
+    "bytes": 1219672
+  }
+}

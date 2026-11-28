@@ -1,0 +1,47 @@
+import {fileURLToPath} from 'node:url';
+import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises';
+import {build} from 'esbuild';
+const emulate=process.argv.includes('--emulators');
+const root=new URL('../',import.meta.url),output=new URL(emulate?'firebase-preview/':'firebase-dist/',root);
+await mkdir(new URL('static/rutasync/',output),{recursive:true});await mkdir(new URL('offline/',output),{recursive:true});
+const render=s=>s.replace('{% load static %}','').replace(/{% static '([^']+)' %}/g,'/static/$1');
+let html=render(await readFile(new URL('rutasync/templates/app.html',root),'utf8'));
+html=html.replace('<label>Usuario<input name="username" autocomplete="username" required></label>','<label>Correo electrónico<input name="username" type="email" autocomplete="email" required></label>');
+html=html.replace('<p id="login-error" role="alert"></p>',`<p id="login-error" role="alert"></p><div class="button-row"><button id="google-login" class="secondary">Continuar con Google</button><button id="signup-open" class="ghost">Crear cuenta</button><button id="reset-password" class="ghost">Olvidé mi contraseña</button></div><form id="profile-form" hidden style="margin-top:24px"><h3>Completa tu espacio de trabajo</h3><label>Tu nombre<input name="name" maxlength="160" required autocomplete="name"></label><label>Agencia o establecimiento<input name="organization" maxlength="160" required></label><label>Tipo de cuenta<select name="role"><option value="agency">Agencia de turismo</option><option value="host">Anfitrión / proveedor</option></select></label><p>Las fichas y contactos registrados serán visibles para las cuentas de la plataforma. No compartas información sin autorización.</p><button class="primary">Continuar</button></form>`);
+html=html.replace('src="/static/rutasync/app.js"','src="/static/rutasync/firebase-app.js"');
+html=html.replace('No se permiten franjas superpuestas.','Se admite una franja por establecimiento y fecha.');
+await writeFile(new URL('index.html',output),html);
+await writeFile(new URL('offline/index.html',output),render(await readFile(new URL('rutasync/templates/offline.html',root),'utf8')));
+for(const file of ['app.css','offline.js','outfit.woff2','mark.svg'])await copyFile(new URL('rutasync/static/rutasync/'+file,root),new URL('static/rutasync/'+file,output));
+await copyFile(new URL('rutasync/static/rutasync/sw.js',root),new URL('sw.js',output));
+let ui=await readFile(new URL('rutasync/static/rutasync/app.js',root),'utf8');
+const start=ui.indexOf('async function api(path,body){'),end=ui.indexOf('const authChannel=',start);
+if(start<0||end<0)throw Error('No se encontró el adaptador de API');
+ui=ui.slice(0,start)+`async function api(path,body){if(!navigator.onLine)throw Error('Sin conexión. Consulta el itinerario guardado.');try{return await firebaseApi(path,body)}catch(e){throw Error(authMessage(e))}}\n`+ui.slice(end);
+ui=ui.replace("if(!s.user){clearPrivate();showLogin();return}","if(!s.user){clearPrivate();showLogin();if(s.needsProfile)showProfile();return}");
+ui=ui.replace("const authChannel='BroadcastChannel' in window?new BroadcastChannel('rutasync-auth'):null;","const authChannel=null;");
+ui=ui.replaceAll("s.id===Number(ev.target.value)","s.id===ev.target.value").replaceAll('slotId:Number(b.dataset.block)','slotId:b.dataset.block');
+ui=ui.replace("'<a class=\"secondary\" href=\"/api/trips/'+t.id+'/pdf\" target=\"_blank\">Descargar PDF</a>","'<button class=\"secondary\" id=\"download-pdf\">Descargar PDF</button>");
+ui=ui.replace("$('#save-offline').onclick=()=>saveOffline(t);","$('#save-offline').onclick=()=>saveOffline(t);$('#download-pdf').onclick=()=>downloadPdf(t);");
+ui=ui.replace("No se permiten franjas superpuestas.","Se admite una franja por establecimiento y fecha.");
+ui=ui.replace("Si cambias un recorrido, sus paradas vuelven a borrador para reconfirmar.","Puedes editar las paradas antes del envío. Después, cancela y crea otro recorrido para cambiar su plan.");
+ui=ui.replace("const cancelled=t.status==='cancelled';","const cancelled=t.status==='cancelled';");
+// Submitted itinerary is immutable; cancellation releases individual confirmed requests transactionally.
+ui=ui.replace("$('#save-offline').onclick",`if(t.submitted){document.querySelectorAll('[data-edit-stop],[data-remove],[data-up],[data-accept],#edit-group,#add-from-directory').forEach(b=>b.hidden=true);const msg=document.createElement('p');msg.className='form-hint';msg.textContent='Para cambiar un recorrido enviado o usar un horario alternativo, cancela este grupo y crea uno nuevo. Así se conserva el historial y se liberan los cupos.';$('#trip-detail').append(msg)}\n  $('#save-offline').onclick`);
+ui=ui.replace("$('#login-screen').hidden=true;$('#app').hidden=false;","$('#app').hidden=true;");
+ui=ui.replace("await refresh();showView('directory');","await refresh();showView('directory');$('#login-screen').hidden=true;$('#app').hidden=false;");
+const authUi=`
+function showProfile(){const login=document.querySelector('#login-form'),profile=document.querySelector('#profile-form');for(const name of ['name','organization','role']){const field=login.querySelector('[name='+name+']');if(field)profile.insertBefore(field.closest('label'),profile.querySelector('p'));}document.querySelector('#profile-form button').hidden=false;document.querySelector('#profile-form').hidden=false;document.querySelector('#login-form').hidden=true;document.querySelector('#google-login').hidden=true;document.querySelector('#signup-open').hidden=true;document.querySelector('#reset-password').hidden=true}
+let creating=false;
+document.querySelector('#signup-open').onclick=()=>{creating=!creating;document.querySelector('#signup-open').textContent=creating?'Ya tengo cuenta':'Crear cuenta';document.querySelector('#login-form button').textContent=creating?'Crear cuenta':'Iniciar sesión';document.querySelector('#profile-form').hidden=!creating;document.querySelector('#profile-form button').hidden=creating;const login=document.querySelector('#login-form'),profile=document.querySelector('#profile-form');if(creating){login.prepend(...profile.querySelectorAll('label'));}else{profile.insertBefore(login.querySelector('label'),profile.querySelector('p'));profile.insertBefore(login.querySelector('label'),profile.querySelector('p'));profile.insertBefore(login.querySelector('label'),profile.querySelector('p'));}profile.hidden=true;document.querySelector('#login-error').textContent=creating?'Completa tus datos para crear tu cuenta.':''};
+document.querySelector('#login-form').onsubmit=async event=>{event.preventDefault();const form=event.currentTarget;const button=form.querySelector('button');button.disabled=true;document.querySelector('#login-error').textContent='';try{const d=Object.fromEntries(new FormData(form));if(creating){await createAccount(d.username,d.password,d)}else await firebaseApi('login',d);await boot()}catch(e){document.querySelector('#login-error').textContent=authMessage(e)}finally{button.disabled=false}};
+document.querySelector('#google-login').onclick=async()=>{try{if(await googleLogin())await boot();else showProfile()}catch(e){document.querySelector('#login-error').textContent=authMessage(e)}};
+document.querySelector('#profile-form').onsubmit=async event=>{event.preventDefault();try{await registerProfile(Object.fromEntries(new FormData(event.currentTarget)));await boot()}catch(e){document.querySelector('#login-error').textContent=authMessage(e)}};
+document.querySelector('#reset-password').onclick=async()=>{try{await resetPassword(document.querySelector('[name=username]').value);document.querySelector('#login-error').textContent='Si existe una cuenta para ese correo, recibirás instrucciones para recuperar el acceso.'}catch(e){document.querySelector('#login-error').textContent=authMessage(e)}};
+`;
+ui=ui.replace("function showLogin(){$('#app').hidden=true;$('#login-screen').hidden=false;}","function showLogin(){for(const name of ['name','organization','role']){const field=document.querySelector('#login-form [name='+name+']');if(field)document.querySelector('#profile-form').insertBefore(field.closest('label'),document.querySelector('#profile-form p'));}creating=false;$('#login-form button').textContent='Iniciar sesión';$('#signup-open').textContent='Crear cuenta';$('#app').hidden=true;$('#login-screen').hidden=false;$('#login-form').hidden=false;$('#profile-form').hidden=true;$('#google-login').hidden=false;$('#signup-open').hidden=false;$('#reset-password').hidden=false;}");
+await writeFile(new URL('firebase-web/generated-ui.js',root),`import {api as firebaseApi,createAccount,googleLogin,resetPassword,registerProfile,downloadPdf,authMessage} from './backend.js';\n`+ui+'\n'+authUi);
+await build({define:{__LOCAL_EMULATORS__:JSON.stringify(emulate)},entryPoints:[fileURLToPath(new URL('firebase-web/generated-ui.js',root))],bundle:true,format:'esm',target:'es2022',minify:true,outfile:fileURLToPath(new URL('static/rutasync/firebase-app.js',output)),logLevel:'info'});
+const bundle=await readFile(new URL('static/rutasync/firebase-app.js',output),'utf8');
+if(bundle.includes('RutaSync-demo-2026')||html.includes('{%'))throw Error('Se detectó contenido local no publicable.');
+console.log('Better Tours para Firebase generado. Sin Django, SQLite ni secretos en el paquete.');

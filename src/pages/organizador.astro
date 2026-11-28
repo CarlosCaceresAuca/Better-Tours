@@ -1,0 +1,20 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/outfit';
+import '../styles/global.css';
+import '../styles/journey.css';
+---
+<html lang="es"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>Observatorio de rutas · BetterTours</title></head><body><main class="admin-page"><div class="container">
+  <header class="admin-head"><a href="/" class="logo">Better<span>Tours</span></a><a href="/#rutas" class="text-button">← Volver al valle</a></header>
+  <p class="sello">observatorio del valle</p><h1 class="section-title">Entender el interés.<br/><em>Mejorar el encuentro.</em></h1><p>Datos de uso recibidos por este servidor durante los últimos 30 días. Sin cifras de ejemplo.</p>
+  <form id="admin-login" class="admin-login"><h2>Acceso para organizadores</h2><label>Clave del equipo<input type="password" id="admin-token" required autocomplete="off" minlength="24"/></label><button class="btn btn-tinto">Ver indicadores →</button><p class="data-note">La clave se configura en el servidor. Se conserva solo en memoria mientras esta página está abierta.</p></form>
+  <p id="admin-status" role="status"></p>
+  <section id="dashboard" hidden>
+    <div class="admin-actions"><button type="button" id="refresh" class="btn btn-tinto">Actualizar datos</button><button type="button" id="export" class="btn btn-linea">Exportar resumen CSV ↓</button><button type="button" id="logout" class="text-button">Cerrar sesión</button></div>
+    <p class="admin-note">Una consulta digital no equivale a una visita física. “Interés en contacto” cuenta sesiones que prepararon un mensaje después de ver la ruta. Las solicitudes se cuentan aparte, incluso sin permiso de analítica. No identificamos personas ni inferimos ingresos.</p>
+    <div id="metric-cards" class="metric-grid"></div>
+    <h2 style="margin-top:2rem">Solicitudes recibidas</h2><p class="data-note">El sistema recibe intenciones de visita, no confirma reservas. El viajero debe compartir su referencia por un canal autorizado para coordinar con el anfitrión.</p>
+    <div class="table-wrap"><table><thead><tr><th>Referencia</th><th>Ruta</th><th>Fecha deseada</th><th>Personas</th><th>Idioma</th><th>Estado</th></tr></thead><tbody id="request-rows"></tbody></table></div>
+    <div class="admin-note"><strong>Cómo leer estos datos</strong><p>Compara interés, actividades consultadas y solicitudes. Una ruta con pocas consultas puede tener poca exposición; no significa que sea mala. Las sugerencias son hipótesis para validar con productores y turistas. Las sesiones son aproximaciones: una persona puede abrir más de una.</p><p>La analítica es descriptiva y no usa IA. La IA opcional se utiliza en la recomendación de rutas y se compara con reglas sobre las mismas preferencias.</p></div>
+  </section>
+</div></main><script src="../scripts/admin.js"></script></body></html>

@@ -1,0 +1,47 @@
+{% load static %}<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#58273c"><title>Better Tours · Coordinación de experiencias</title><link rel="icon" href="{% static 'rutasync/mark.svg' %}"><link rel="stylesheet" href="{% static 'rutasync/app.css' %}"></head>
+<body>
+<div id="login-screen" class="login-layout" hidden>
+  <section class="login-story"><a class="brand" href="/"><span class="brand-icon">b</span>better<span>tours</span></a><div><p class="eyebrow">EL VALLE, MEJOR COORDINADO</p><h1>Cada parada.<br>Cada anfitrión.<br><em>Todo conectado.</em></h1><p>Tu espacio de trabajo para organizar experiencias grupales en Tarija.</p></div><small>Viticultura · Gastronomía · Agroturismo</small></section>
+  <section class="login-form-wrap"><p class="eyebrow">BIENVENIDO A BETTER TOURS</p><h2>Tu próxima experiencia<br>empieza aquí.</h2><p>Accede al espacio de tu organización.</p><form id="login-form"><label>Usuario<input name="username" autocomplete="username" required></label><label>Contraseña<input type="password" name="password" autocomplete="current-password" required></label><button class="primary">Iniciar sesión</button></form><p id="login-error" role="alert"></p></section>
+</div>
+<div id="app" class="app-layout" hidden>
+  <aside class="sidebar"><a class="brand" href="/"><span class="brand-icon">b</span>better<span>tours</span></a><div class="workspace-chip"><span class="workspace-icon">V</span><div><strong id="org-name"></strong><small id="role-label"></small></div></div><p class="nav-caption">ESPACIO DE TRABAJO</p><nav aria-label="Navegación principal">
+    <button data-view="directory" class="nav-item active"><span>⌘</span>Asistente y directorio</button>
+    <button data-view="trips" class="nav-item agency-only"><span>▤</span>Experiencias grupales</button>
+    <button data-view="availability" class="nav-item"><span>▦</span>Disponibilidad</button>
+    <button data-view="requests" class="nav-item"><span>◷</span>Solicitudes <b id="pending-badge">0</b></button>
+    <button data-view="costs" class="nav-item agency-only"><span>◈</span>Paquetes y costos</button>
+    <button data-view="reports" class="nav-item"><span>▥</span>Reportes</button>
+  </nav><div class="sidebar-bottom"><div class="help-note"><span>✧</span><strong>Menos búsqueda.<br>Más coordinación.</strong><p>Encuentra un servicio y llévalo a tu recorrido.</p></div><a href="/admin/" id="admin-link" hidden>Administración</a><button id="logout" class="nav-item"><span>↪</span>Cerrar sesión</button></div></aside>
+  <div class="main-shell"><header class="topbar"><div><span class="breadcrumb">Espacio de trabajo</span><span class="slash">/</span><strong id="page-title">Asistente y directorio</strong></div><div class="topbar-right"><span id="connection" class="connection">Con conexión</span><span class="avatar" id="avatar">V</span></div></header>
+    <main id="content">
+      <div class="page-heading"><div><p class="eyebrow">OPERACIÓN TURÍSTICA · TARIJA</p><h1 id="welcome">Conecta las piezas de tu recorrido.</h1><p id="page-subtitle">Encuentra proveedores, consulta sus datos y coordina cada parada desde un mismo lugar.</p></div><button id="new-trip" class="primary agency-only">＋ Crear experiencia</button></div>
+      
+      <div id="notice" class="notice" role="status" hidden></div>
+      <section id="view-directory" class="view">
+        <section class="assistant-panel" aria-label="Asistente de búsqueda"><div class="assistant-heading"><div class="assistant-emblem">✧</div><div><h2>¿Qué necesitas para tu próximo grupo?</h2><p>Cuéntamelo. Encuentro los registros y los organizo en el panel de abajo.</p></div><span class="ai-label" id="ai-label">Gemini + tu directorio</span></div>
+          <div id="chat-log" class="chat-log" role="log" aria-live="polite"><div class="assistant-message">Puedes pedirme un servicio de transporte, una bodega o un lugar para almorzar. Las fichas y las acciones siguen aquí, fuera del chat.</div></div>
+          <form id="chat-form" class="chat-form"><label class="sr-only" for="chat-query">Busca servicios con el asistente</label><span aria-hidden="true">⌕</span><input id="chat-query" name="query" maxlength="600" placeholder="Ej.: necesito transporte para mi grupo en Tarija" required autocomplete="off"><button class="primary" id="chat-send">Buscar <span aria-hidden="true">✧</span></button></form>
+          <div class="suggestions"><button data-query="Busco transporte para mi grupo">◉ Transporte para mi grupo</button><button data-query="Bodegas para una degustación">♧ Bodegas y degustaciones</button><button data-query="Restaurante para almorzar con un grupo">♧ Almuerzo para mi grupo</button></div>
+          <div class="ai-disclosure"><label><input id="use-ai" type="checkbox" checked> Usar Gemini</label><small>Se envía la consulta y el catálogo descriptivo, sin costos privados ni reservas. La capa gratuita puede usar el contenido para mejorar sus productos. No escribas datos personales.</small></div>
+        </section>
+        <div class="section-toolbar"><div><p class="eyebrow">TU RED DE SERVICIOS</p><h2 id="results-title">Directorio de establecimientos <span id="result-count"></span></h2><p id="results-note">Información a mano, decisiones en tus manos.</p></div><div class="button-row"><button id="reset-search" class="secondary">Ver todos</button><button class="primary host-only" id="register-est">＋ Registrar</button></div></div>
+        <div class="filterbar"><div class="filters" id="category-filters"><button class="active" data-category="">Todos</button><button data-category="bodega">Bodegas</button><button data-category="agencia">Agencias</button><button data-category="restaurante">Gastronomía</button><button data-category="transporte">Transporte</button><button data-category="huerta">Agroturismo</button></div><label class="compact-search"><span>⌕</span><input id="directory-search" placeholder="Filtrar por nombre o zona" aria-label="Filtrar directorio"></label></div>
+        <div id="cards" class="cards"></div><div id="empty-results" class="empty" hidden><span>⌕</span><h3>No hay coincidencias registradas</h3><p>Prueba otro servicio o elimina los filtros. No añadimos contactos inventados.</p><button class="secondary" id="empty-reset">Restablecer filtros</button></div>
+        <div class="directory-footer"><span>La disponibilidad se valida por fecha y tamaño del grupo.</span><span>Las fotografías son referenciales.</span></div>
+      </section>
+      <section id="view-trips" class="view" hidden><div class="split-layout"><div><div class="section-toolbar"><h2>Tus experiencias</h2></div><div id="trip-list"></div></div><div id="trip-detail" class="panel"><div class="empty"><h3>Selecciona una experiencia</h3><p>Organiza sus paradas y sigue cada confirmación.</p></div></div></div></section>
+      <section id="view-availability" class="view" hidden><div class="panel"><div class="section-toolbar"><div><h2>Disponibilidad declarada</h2><p>Una franja disponible todavía requiere la confirmación del anfitrión.</p></div><button id="new-slot" class="primary host-only">＋ Abrir franja</button></div><div class="button-row"><label>Fecha<input id="availability-date" type="date"></label><label>Establecimiento<select id="availability-est"><option value="">Todos</option></select></label></div><div id="availability-list"></div></div></section>
+      <section id="view-requests" class="view" hidden><div class="panel"><div class="section-toolbar"><div><h2>Centro de solicitudes</h2><p>Respuestas independientes. Un recorrido se confirma cuando todas sus paradas están listas.</p></div><button data-refresh class="secondary">Actualizar</button></div><div id="requests-list"></div></div></section>
+      <section id="view-costs" class="view" hidden><div id="costs-list"></div></section>
+      <section id="view-reports" class="view" hidden><div id="reports"></div></section>
+      <footer class="app-footer"><span>Better Tours · Coordina cada parada. Confirma toda la experiencia.</span><span id="last-sync"></span></footer>
+    </main>
+  </div>
+</div>
+<dialog id="detail-dialog" class="detail-dialog"><div id="detail-content"></div></dialog>
+<dialog id="form-dialog"><div class="dialog-top"><h2 id="form-title"></h2><button type="button" data-close aria-label="Cerrar">×</button></div><form id="dynamic-form"><div id="form-fields"></div><p id="form-error" role="alert"></p><div class="dialog-actions"><button type="button" data-close class="secondary">Cancelar</button><button class="primary" id="form-submit">Guardar</button></div></form></dialog>
+<script type="module" src="{% static 'rutasync/app.js' %}"></script>
+</body></html>
+

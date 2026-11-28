@@ -1,0 +1,60 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/fraunces/wght-italic.css';
+import '@fontsource-variable/outfit';
+import '@fontsource-variable/caveat';
+import '../styles/global.css';
+import '../styles/journey.css';
+
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import Marquee from '../components/Marquee.astro';
+import Rutas from '../components/Rutas.astro';
+import Bodegas from '../components/Bodegas.astro';
+import Productores from '../components/Productores.astro';
+import Cultura from '../components/Cultura.astro';
+import CTA from '../components/CTA.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Rutas de vino en Tarija, Bolivia. Bodegas tradicionales y pequeños productores de vino y uva con experiencias culturales en el valle." />
+    <title>BetterTours — Rutas de Vino en Tarija</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#3d0c1c" />
+  </head>
+  <body>
+    <a class="skip-link" href="#rutas">Saltar al planificador</a>
+    <Navbar />
+    <main id="contenido">
+      <Hero />
+      <Marquee />
+      <Rutas />
+      <Bodegas />
+      <Productores />
+      <Cultura />
+      <CTA />
+    </main>
+    <Footer />
+
+    <script>
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entrada of entries) {
+            if (entrada.isIntersecting) {
+              entrada.target.classList.add('in');
+              io.unobserve(entrada.target);
+            }
+          }
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -48px 0px' }
+      );
+
+      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>
